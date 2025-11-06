@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis Interaktif: Dunia Machine Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 leading-relaxed">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#0078FF] mb-4">Menjelajahi Dunia Machine Learning</h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">Sebuah perjalanan visual melalui lima wilayah utama dan puluhan algoritma yang membentuk fondasi Kecerdasan Buatan modern.</p>
+        </header>
+
+        <section class="mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="text-5xl font-bold text-[#00A6FF]">5</div>
+                    <div class="text-lg text-gray-600 mt-2">Wilayah Utama</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="text-5xl font-bold text-[#00C6F0]">30+</div>
+                    <div class="text-lg text-gray-600 mt-2">Algoritma Inti</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="text-5xl font-bold text-[#00E0D2]">1</div>
+                    <div class="text-lg text-gray-600 mt-2">Tujuan: Belajar dari Data</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-12">
+            <h2 class="text-3xl font-bold text-center text-[#0078FF] mb-4">Peta Wilayah: Kompleksitas Tiap Cabang</h2>
+            <p class="text-lg text-gray-600 text-center max-w-2xl mx-auto mb-8">
+                *Mind map* Machine Learning dapat dikelompokkan menjadi lima wilayah besar. Bagan batang ini membandingkan jumlah algoritma dan konsep kunci di setiap wilayah, memberi kita gambaran tentang "ukuran" dan keragaman masing-masing bidang.
+            </p>
+            <div class="relative w-full max-w-3xl mx-auto h-96 md:h-[500px]">
+                <canvas id="branchesChart"></canvas>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#00A6FF] mb-4">Wilayah 1: Supervised Learning (Si Siswa Teladan)</h2>
+                <p class="text-gray-600 text-base mb-6">
+                    Di sinilah kita bertindak sebagai "guru". Kita memberi model data yang sudah memiliki "kunci jawaban" atau label (misal, foto 'kucing' berlabel 'kucing'). Tujuannya adalah melatih model untuk memprediksi label pada data baru. Wilayah ini terbagi menjadi dua tugas utama: Regresi (memprediksi angka) dan Klasifikasi (memprediksi kategori).
+                </p>
+                <button class="open-modal-btn bg-[#00A6FF] text-white font-semibold py-2 px-4 rounded-lg shadow hover:bg-[#008bcc] transition-colors" data-target="supervised">
+                    Lihat Definisi Algoritma Supervised
+                </button>
+                <div class="relative w-full max-w-xl mx-auto h-80 mt-8">
+                    <canvas id="classificationChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#00C6F0] mb-4">Wilayah 2: Unsupervised Learning (Si Petualang)</h2>
+                <p class="text-gray-600 text-base mb-6">
+                    Di wilayah ini, kita tidak memberikan "kunci jawaban". Model dilepas ke dalam data "liar" dan ditugaskan untuk menemukan pola atau struktur tersembunyi dengan sendirinya. Tugas paling umum adalah *Clustering*, atau menemukan kelompok-kelompok alami dalam data.
+                </p>
+                <button class="open-modal-btn bg-[#00C6F0] text-white font-semibold py-2 px-4 rounded-lg shadow hover:bg-[#00a1c2] transition-colors" data-target="unsupervised">
+                    Lihat Definisi Algoritma Unsupervised
+                </button>
+                <div class="relative w-full max-w-xl mx-auto h-80 mt-8">
+                    <canvas id="clusteringChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-12">
+            <h2 class="text-3xl font-bold text-[#00E0D2] mb-4">Wilayah 3: Reinforcement Learning (Si Coba-Coba)</h2>
+            <p class="text-gray-600 text-base mb-6 max-w-3xl mx-auto">
+                Ini adalah pendekatan yang sama sekali berbeda. Tidak ada set data historis. Sebaliknya, sebuah "Agen" (misal, robot atau AI game) belajar dengan berinteraksi di dalam "Lingkungan". Agen mencoba berbagai "Aksi" dan menerima "Hadiah" (poin) atau "Hukuman". Tujuannya adalah memaksimalkan total hadiah dari waktu ke waktu.
+            </p>
+            <div class="text-center mb-6">
+                <button class="open-modal-btn bg-[#00E0D2] text-white font-semibold py-2 px-4 rounded-lg shadow hover:bg-[#00b8a9] transition-colors" data-target="reinforcement">
+                    Lihat Definisi Algoritma Reinforcement
+                </button>
+            </div>
+            <h3 class="text-2xl font-semibold text-gray-700 text-center mb-6">Siklus Belajar Reinforcement</h3>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 text-center">
+                <div class="p-4 bg-blue-100 text-blue-800 rounded-lg shadow w-48">
+                    <div class="text-lg font-bold">1. Agen</div>
+                    <div class="text-sm">Mengamati 'State' (Kondisi)</div>
+                </div>
+                <div class="text-4xl font-light text-[#00E0D2]">⬇️</div>
+                <div class="p-4 bg-green-100 text-green-800 rounded-lg shadow w-48">
+                    <div class="text-lg font-bold">2. Aksi</div>
+                    <div class="text-sm">Memilih 'Aksi' (Tindakan)</div>
+                </div>
+                <div class="text-4xl font-light text-[#00E0D2] transform md:rotate-90">⬇️</div>
+                <div class="p-4 bg-purple-100 text-purple-800 rounded-lg shadow w-48">
+                    <div class="text-lg font-bold">3. Lingkungan</div>
+                    <div class="text-sm">Memberi 'Hadiah' & 'State' baru</div>
+                </div>
+            </div>
+            <p class="text-gray-600 text-center mt-6">...dan siklus ini berulang ribuan kali hingga Agen menjadi "pintar".</p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#00F0B5] mb-4">Wilayah 4: Neural Networks & Deep Learning (Si Peniru Otak)</h2>
+                <p class="text-gray-600 text-base mb-6">
+                    Wilayah paling modern dan "ajaib". Di sini, kita mencoba meniru struktur otak manusia dengan menciptakan "jaringan" berlapis dari "neuron" buatan. Ketika jaringan ini memiliki banyak lapisan, kita menyebutnya "Deep Learning". Ini adalah kekuatan di balik pengenalan gambar, penerjemah bahasa, dan model AI generatif.
+                </p>
+                <button class="open-modal-btn bg-[#00F0B5] text-white font-semibold py-2 px-4 rounded-lg shadow hover:bg-[#00c294] transition-colors" data-target="neural_networks">
+                    Lihat Definisi Algoritma Deep Learning
+                </button>
+                <div class="relative w-full max-w-xl mx-auto h-96 mt-8">
+                    <canvas id="nnRadarChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-[#0078FF] mb-4">Wilayah 5: Ensemble Learning (Si Gotong Royong)</h2>
+                <p class="text-gray-600 text-base mb-6">
+                    Filosofi di sini adalah "kebijaksanaan orang banyak". Mengapa bergantung pada satu model, jika kita bisa menggabungkan prediksi dari puluhan atau ratusan model "lemah" untuk mendapatkan satu keputusan akhir yang super kuat dan stabil?
+                </p>
+                <button class="open-modal-btn bg-[#0078FF] text-white font-semibold py-2 px-4 rounded-lg shadow hover:bg-[#005bb5] transition-colors" data-target="ensemble">
+                    Lihat Definisi Algoritma Ensemble
+                </button>
+                
+                <div class="mt-8">
+                    <h3 class="text-2xl font-semibold text-gray-700 mb-2">Metode 1: Bagging (Paralel)</h3>
+                    <p class="text-gray-600 text-base mb-4">Melatih banyak model (misal, Pohon Keputusan) secara independen pada data acak, lalu mengambil suara mayoritas. Contoh utamanya adalah **Random Forest**.</p>
+                    <div class="flex flex-row space-x-2 justify-center items-center p-4 bg-gray-50 rounded">
+                        <span class="p-3 bg-blue-100 rounded">Model 1</span>
+                        <span class="p-3 bg-blue-100 rounded">Model 2</span>
+                        <span class="text-2xl text-blue-500">→</span>
+                        <span class="p-3 bg-blue-200 font-bold rounded">Voting</span>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <h3 class="text-2xl font-semibold text-gray-700 mb-2">Metode 2: Boosting (Sekuensial)</h3>
+                    <p class="text-gray-600 text-base mb-4">Melatih model satu per satu, di mana setiap model baru fokus untuk *memperbaiki kesalahan* model sebelumnya. Contohnya adalah **XGBoost** dan **AdaBoost**.</p>
+                    <div class="flex flex-col space-y-2 justify-center items-center p-4 bg-gray-50 rounded">
+                        <span class="p-3 bg-green-100 rounded">Model 1</span>
+                        <span class="text-2xl text-green-500">↓</span>
+                        <span class="p-3 bg-green-100 rounded">Model 2 (perbaiki M1)</span>
+                        <span class="text-2xl text-green-500">↓</span>
+                        <span class="p-3 bg-green-200 font-bold rounded">Hasil Akhir</span>
+                    </div>
+                </div>
+
+                <div class="relative w-full max-w-xl mx-auto h-80 mt-8">
+                    <canvas id="ensembleChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 text-gray-500">
+            <p>Infografis SPA dibuat berdasarkan *mind map* Machine Learning.</p>
+        </footer>
+
+    </div>
+
+    <div id="definitions-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 relative">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-3xl">&times;</button>
+            <h3 id="modal-title" class="text-3xl font-bold text-[#0078FF] mb-6">Definisi Algoritma</h3>
+            <div id="modal-content-area" class="space-y-4">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chartColors = ['#00F0B5', '#00E0D2', '#00C6F0', '#00A6FF', '#0078FF'];
+            const gridColor = '#e5e7eb';
+            const textColor = '#374151';
+
+            const definitions = {
+                supervised: {
+                    title: "Wilayah 1: Supervised Learning",
+                    color: "#00A6FF",
+                    algos: [
+                        { name: "Linear Regression", def: "Memprediksi nilai (angka) dengan menemukan hubungan garis lurus terbaik antar variabel." },
+                        { name: "Polynomial Regression", def: "Memprediksi nilai dengan menemukan hubungan garis kurva (polinomial) terbaik." },
+                        { name: "Ridge & Lasso Regression", def: "Varian dari Linear Regression yang menambahkan 'hukuman' untuk mencegah model menjadi terlalu rumit (overfitting)." },
+                        { name: "Logistic Regression", def: "Meskipun namanya 'regresi', ini digunakan untuk klasifikasi. Memprediksi probabilitas (0 atau 1) apakah sesuatu termasuk dalam suatu kategori." },
+                        { name: "Naive Bayes", def: "Algoritma klasifikasi berdasarkan Teorema Bayes (probabilitas). 'Naif' karena mengasumsikan semua fitur independen." },
+                        { name: "K-NN (K-Nearest Neighbors)", def: "Mengklasifikasikan data baru dengan melihat 'K' tetangga terdekatnya. Keputusan diambil berdasarkan mayoritas suara dari tetangga." },
+                        { name: "Decision Trees", def: "Membuat model seperti pohon dengan serangkaian pertanyaan 'ya/tidak' untuk mencapai keputusan (daun)." },
+                        { name: "SVM (Support Vector Machines)", def: "Algoritma klasifikasi yang bekerja dengan mencari 'jalan terlebar' (hyperplane) yang paling baik memisahkan dua kelas data." }
+                    ]
+                },
+                unsupervised: {
+                    title: "Wilayah 2: Unsupervised Learning",
+                    color: "#00C6F0",
+                    algos: [
+                        { name: "K-Means", def: "Clustering: Membagi data menjadi 'K' jumlah kelompok, di mana setiap data milik kelompok dengan rata-rata (mean) terdekat." },
+                        { name: "Mean Shift", def: "Clustering: Menemukan 'pusat' kepadatan data secara otomatis tanpa perlu menentukan jumlah 'K' di awal." },
+                        { name: "Fuzzy C-Means", def: "Clustering: Versi 'fuzzy' dari K-Means di mana setiap data bisa menjadi anggota dari beberapa cluster dengan derajat keanggotaan yang berbeda." },
+                        { name: "Agglomerative", def: "Clustering: (Hierarkis) Memulai dengan setiap data sebagai clusternya sendiri, lalu secara bertahap menggabungkan cluster yang paling mirip." },
+                        { name: "DBSCAN", def: "Clustering: Mengelompokkan data berdasarkan kepadatan. Sangat baik untuk menemukan cluster dengan bentuk aneh dan mendeteksi data 'noise'." },
+                        { name: "Apriori", def: "Association: Menemukan 'aturan asosiasi' dalam data (misal, 'Orang yang membeli A juga cenderung membeli B')." },
+                        { name: "FP Growth", def: "Association: Versi yang lebih cepat dari Apriori untuk menemukan aturan asosiasi dengan menggunakan struktur data 'FP-Tree'." },
+                        { name: "Eclat", def: "Association: Menemukan itemset yang sering muncul dengan menggunakan persimpangan (intersection) ID transaksi." },
+                        { name: "PCA (Principal Component Analysis)", def: "Dimensionality Reduction: Mengurangi jumlah fitur (dimensi) dengan mengubahnya menjadi 'komponen utama' baru yang tidak berkorelasi." },
+                        { name: "LSA (Latent Semantic Analysis)", def: "Dimensionality Reduction: Mirip PCA, tetapi khusus digunakan pada data teks untuk menemukan 'topik' tersembunyi." },
+                        { name: "SVD (Singular Value Decomposition)", def: "Dimensionality Reduction: Teknik matematika inti yang digunakan oleh PCA dan LSA untuk memecah matriks." },
+                        { name: "LDA (Linear Discriminant Analysis)", def: "Dimensionality Reduction: (Sebenarnya 'supervised') Mengurangi dimensi dengan cara yang memaksimalkan pemisahan antar kelas." },
+                        { name: "t-SNE", def: "Dimensionality Reduction: Sangat baik untuk visualisasi data berdimensi tinggi ke dalam 2D atau 3D dengan menjaga jarak relatif antar data." }
+                    ]
+                },
+                reinforcement: {
+                    title: "Wilayah 3: Reinforcement Learning",
+                    color: "#00E0D2",
+                    algos: [
+                        { name: "Q-Learning", def: "Agen belajar 'nilai' (Q-value) dari setiap aksi di setiap state. Ini adalah metode 'off-policy', artinya ia bisa belajar dari aksi acak." },
+                        { name: "SARSA", def: "Mirip Q-Learning, tetapi 'on-policy'. Agen belajar berdasarkan aksi yang *benar-benar* diambil oleh kebijakannya saat ini." },
+                        { name: "DQN (Deep Q-Network)", def: "Menggantikan 'tabel Q' (yang bisa sangat besar) pada Q-Learning dengan sebuah Neural Network untuk memperkirakan Q-value." },
+                        { name: "Genetic Algorithm", def: "Algoritma optimasi yang terinspirasi dari evolusi (seleksi, mutasi, crossover) untuk menemukan solusi terbaik." },
+                        { name: "A3C (Asynchronous Advantage Actor-Critic)", def: "Metode canggih yang menggunakan beberapa 'agen' paralel untuk belajar secara mandiri dan memperbarui model pusat secara asinkron." }
+                    ]
+                },
+                neural_networks: {
+                    title: "Wilayah 4: Neural Networks & Deep Learning",
+                    color: "#00F0B5",
+                    algos: [
+                        { name: "Perceptrons", def: "Bentuk paling sederhana dari neuron buatan, 'kakek' dari semua neural network, digunakan untuk klasifikasi biner." },
+                        { name: "Autoencoders", def: "Jaringan yang dilatih untuk 'mengompres' data (encoding) lalu 'membangunnya kembali' (decoding). Berguna untuk pengurangan dimensi atau deteksi anomali." },
+                        { name: "seq2seq (Sequence-to-Sequence)", def: "Arsitektur (biasanya dengan RNN/LSTM) yang mengambil satu *urutan* data (misal, kalimat) dan mengeluarkan *urutan* data lain (misal, terjemahan)." },
+                        { name: "CNN (Convolutional Neural Networks)", def: "Jagoan untuk data visual (gambar/video). Menggunakan 'filter' (konvolusi) untuk mendeteksi fitur seperti tepian, bentuk, dan tekstur." },
+                        { name: "DCNN (Deep CNN)", def: "Hanyalah CNN yang memiliki sangat banyak lapisan (deep), memungkinkannya belajar fitur yang sangat kompleks." },
+                        { name: "RNN (Recurrent Neural Networks)", def: "Memiliki 'memori' internal (loop) yang memungkinkannya memproses data berurutan (misal, teks, deret waktu)." },
+                        { name: "LSTM (Long Short-Term Memory)", def: "Jenis RNN canggih dengan 'gerbang' (gates) khusus untuk mengontrol informasi mana yang harus diingat dan dilupakan. Solusi untuk masalah memori jangka pendek RNN." },
+                        { name: "GRU (Gated Recurrent Unit)", def: "Versi yang lebih sederhana dari LSTM, juga menggunakan 'gerbang' tetapi dengan parameter lebih sedikit, seringkali bekerja sama baiknya." },
+                        { name: "GAN (Generative Adversarial Networks)", def: "Dua jaringan yang 'bertarung': 'Generator' membuat data palsu (misal, gambar wajah) dan 'Diskriminator' mencoba membedakannya dari data asli. Hasilnya, Generator menjadi sangat ahli membuat data palsu yang realistis." }
+                    ]
+                },
+                ensemble: {
+                    title: "Wilayah 5: Ensemble Learning",
+                    color: "#0078FF",
+                    algos: [
+                        { name: "Stacking", def: "Melatih beberapa model (base learners) yang berbeda, lalu melatih satu 'meta-model' yang belajar dari *prediksi* model-model dasar tadi." },
+                        { name: "Bagging (Bootstrap Aggregating)", def: "Melatih banyak model yang sama (misal, Decision Tree) pada *sampel acak* data. Keputusan akhir diambil dengan 'voting' (suara mayoritas)." },
+                        { name: "Random Forest", def: "Contoh paling populer dari Bagging. Ini adalah 'hutan' dari banyak Decision Tree yang dilatih pada data dan fitur acak." },
+                        { name: "Boosting", def: "Metode sekuensial. Melatih model satu per satu, di mana setiap model baru fokus untuk *memperbaiki kesalahan* dari model sebelumnya." },
+                        { name: "AdaBoost (Adaptive Boosting)", def: "Bentuk Boosting di mana data yang salah diklasifikasikan oleh model sebelumnya diberi 'bobot' lebih besar untuk dipelajari model berikutnya." },
+                        { name: "XGBoost (Extreme Gradient Boosting)", def: "Implementasi Boosting yang sangat efisien, cepat, dan akurat. Sangat dominan di kompetisi data science." },
+                        { name: "LightGBM", def: "Implementasi Boosting lain yang sangat cepat, 'ringan', dan hemat memori, terutama bagus untuk dataset yang sangat besar." },
+                        { name: "CatBoost", def: "Implementasi Boosting yang memiliki penanganan internal yang sangat baik untuk fitur kategori (misal, 'kota', 'tipe produk')." }
+                    ]
+                }
+            };
+
+            const modal = document.getElementById('definitions-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContentArea = document.getElementById('modal-content-area');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const openModalBtns = document.querySelectorAll('.open-modal-btn');
+
+            openModalBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetKey = btn.dataset.target;
+                    const data = definitions[targetKey];
+                    
+                    if (data) {
+                        modalTitle.textContent = data.title;
+                        modalTitle.style.color = data.color;
+                        modalContentArea.innerHTML = '';
+                        
+                        data.algos.forEach(algo => {
+                            const algoEl = document.createElement('div');
+                            algoEl.className = 'border-b pb-4';
+                            algoEl.innerHTML = `
+                                <strong class="text-lg" style="color: ${data.color}">${algo.name}</strong>
+                                <p class="text-gray-600 text-base mt-1">${algo.def}</p>
+                            `;
+                            modalContentArea.appendChild(algoEl);
+                        });
+                        
+                        modal.classList.remove('hidden');
+                    }
+                });
+            });
+
+            const closeModal = () => {
+                modal.classList.add('hidden');
+            };
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const commonOptions = {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        },
+                        backgroundColor: '#FFF',
+                        titleColor: '#333',
+                        bodyColor: '#666',
+                        borderColor: '#ddd',
+                        borderWidth: 1,
+                        padding: 10,
+                        cornerRadius: 5
+                    },
+                    legend: {
+                        labels: {
+                            color: textColor
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            color: textColor,
+                            maxRotation: 0,
+                            autoSkip: true
+                        },
+                        grid: {
+                            color: gridColor
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            color: textColor
+                        },
+                        grid: {
+                            color: gridColor
+                        },
+                        beginAtZero: true
+                    }
+                }
+            };
+            
+            const branchesCtx = document.getElementById('branchesChart').getContext('2d');
+            new Chart(branchesCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Supervised', 'Unsupervised', 'Reinforcement', ['Neural Networks', 'and Deep Learning'], 'Ensemble'],
+                    datasets: [{
+                        label: 'Jumlah Algoritma & Konsep Kunci',
+                        data: [8, 13, 5, 10, 7],
+                        backgroundColor: chartColors.slice(0, 5).map(color => color + '99'),
+                        borderColor: chartColors.slice(0, 5),
+                        borderWidth: 2
+                    }]
+                },
+                options: { ...commonOptions }
+            });
+
+            const classificationCtx = document.getElementById('classificationChart').getContext('2d');
+            new Chart(classificationCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['SVM', 'K-NN', 'Decision Trees', 'Naive Bayes'],
+                    datasets: [{
+                        label: 'Popularitas / Akurasi (Hipotetis)',
+                        data: [85, 78, 82, 75],
+                        backgroundColor: chartColors.slice(0, 4).map(color => color + '99'),
+                        borderColor: chartColors.slice(0, 4),
+                        borderWidth: 2
+                    }]
+                },
+                options: { 
+                    ...commonOptions,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { ...commonOptions.scales.x, beginAtZero: false, min: 70 },
+                        y: { ...commonOptions.scales.y }
+                    }
+                }
+            });
+
+            const clusteringCtx = document.getElementById('clusteringChart').getContext('2d');
+            new Chart(clusteringCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Grup 1',
+                            data: [{x: 1, y: 2}, {x: 1.5, y: 1.8}, {x: 2, y: 2.5}, {x: 1.2, y: 2.2}, {x: 2.1, y: 2.1}],
+                            backgroundColor: chartColors[1] + '99',
+                            borderColor: chartColors[1],
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Grup 2',
+                            data: [{x: 5, y: 6}, {x: 5.5, y: 5.8}, {x: 6, y: 6.5}, {x: 5.2, y: 6.2}, {x: 6.1, y: 6.1}],
+                            backgroundColor: chartColors[3] + '99',
+                            borderColor: chartColors[3],
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Grup 3',
+                            data: [{x: 8, y: 2}, {x: 8.5, y: 1.8}, {x: 9, y: 2.5}, {x: 8.2, y: 2.2}, {x: 9.1, y: 2.1}],
+                            backgroundColor: chartColors[4] + '99',
+                            borderColor: chartColors[4],
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    ...commonOptions,
+                    plugins: {
+                        ...commonOptions.plugins,
+                        tooltip: { ...commonOptions.plugins.tooltip, callbacks: { title: () => 'Data Point' } }
+                    },
+                    scales: {
+                        x: { ...commonOptions.scales.x, title: { display: true, text: 'Fitur 1' } },
+                        y: { ...commonOptions.scales.y, title: { display: true, text: 'Fitur 2' } }
+                    }
+                }
+            });
+
+            const nnRadarCtx = document.getElementById('nnRadarChart').getContext('2d');
+            new Chart(nnRadarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Tugas Visual', 'Data Urutan', 'Generatif', 'Kompleksitas', 'Kebutuhan Data'],
+                    datasets: [
+                        {
+                            label: 'CNN',
+                            data: [9, 2, 1, 6, 8],
+                            fill: true,
+                            backgroundColor: chartColors[0] + '40',
+                            borderColor: chartColors[0],
+                            pointBackgroundColor: chartColors[0]
+                        },
+                        {
+                            label: 'RNN/LSTM',
+                            data: [3, 9, 2, 7, 7],
+                            fill: true,
+                            backgroundColor: chartColors[1] + '40',
+                            borderColor: chartColors[1],
+                            pointBackgroundColor: chartColors[1]
+                        },
+                        {
+                            label: 'GAN',
+                            data: [8, 4, 9, 9, 9],
+                            fill: true,
+                            backgroundColor: chartColors[2] + '40',
+                            borderColor: chartColors[2],
+                            pointBackgroundColor: chartColors[2]
+                        }
+                    ]
+                },
+                options: {
+                    ...commonOptions,
+                    scales: {
+                        r: {
+                            angleLines: { color: gridColor },
+                            grid: { color: gridColor },
+                            pointLabels: { color: textColor },
+                            ticks: { display: false, backdropColor: 'transparent' }
+                        }
+                    }
+                }
+            });
+
+            const ensembleCtx = document.getElementById('ensembleChart').getContext('2d');
+            new Chart(ensembleCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Decision Tree (Tunggal)', 'Random Forest (Bagging)', 'XGBoost (Boosting)'],
+                    datasets: [{
+                        label: 'Akurasi (Hipotetis)',
+                        data: [82, 91, 94],
+                        backgroundColor: [chartColors[4] + '99', chartColors[3] + '99', chartColors[2] + '99'],
+                        borderColor: [chartColors[4], chartColors[3], chartColors[2]],
+                        borderWidth: 2
+                    }]
+                },
+                options: { 
+                    ...commonOptions,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { ...commonOptions.scales.x, beginAtZero: false, min: 80 },
+                        y: { ...commonOptions.scales.y }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
